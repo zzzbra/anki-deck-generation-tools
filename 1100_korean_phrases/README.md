@@ -62,14 +62,17 @@ python3 build_deck.py          # runs all four stages
 
 Then import `1100_korean_phrases.apkg` into Anki.
 
-| Stage | What it does | Requires |
-|-------|-------------|---------|
-| `render` | Renders PDF pages 24–223 to PNG images | pdftoppm |
-| `extract` | Calls Claude vision API to extract structured phrase data | Anthropic API key |
-| `audio` | Splits each track MP3 into per-phrase female/male clips | ffmpeg |
-| `deck` | Assembles the Anki `.apkg` | — |
-
 Individual stages can be run with `--stage <name>`. Each stage is resumable — already-completed work is skipped on re-run.
+
+### Stages
+
+**`render`** — Renders PDF pages 24–223 to PNG images in `work/pages/`. Requires `pdftoppm`.
+
+**`extract`** — Reads each two-page spread (one pattern per spread) and calls the Claude vision API to extract structured phrase data into `work/extracted_data.json`. Requires an `ANTHROPIC_API_KEY`. Results are checkpointed after each pattern so the stage can be safely interrupted and resumed.
+
+**`audio`** — Detects silence in each track MP3 to locate individual phrase recordings, then cuts them into per-phrase female and male clips in `work/media/`. Each clip gets a short trailing pause appended so back-to-back playback feels natural. Requires `ffmpeg`.
+
+**`deck`** — Reads `work/extracted_data.json` and `work/media/`, then assembles the Anki `.apkg` with two card templates per note: a reading card (Korean text on front, English + audio on back) and a listening card (both audio clips on front, Korean text + English on back).
 
 ## Note fields
 
