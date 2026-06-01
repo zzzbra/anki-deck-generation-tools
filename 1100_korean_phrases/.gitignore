@@ -1,0 +1,16 @@
+# Book content — purchase separately
+*.pdf
+1100_Short__Useful_Korean_Phrases-Audio_Files/
+1100_Short__Useful_Korean_Phrases-Audio_Files.zip
+
+# Generated build artifacts (all work/ output is local only)
+work/
+1100_korean_phrases.apkg
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# macOS
+.DS_Store
