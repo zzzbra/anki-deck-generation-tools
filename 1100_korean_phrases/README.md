@@ -57,7 +57,7 @@ With the PDF and audio in place, run all four stages:
 
 ```bash
 export ANTHROPIC_API_KEY=sk-...
-python3 build_deck.py          # runs all four stages
+uv run build_deck.py           # runs all four stages (uv installs anthropic + genanki on first run)
 ```
 
 Then import `1100_korean_phrases.apkg` into Anki.

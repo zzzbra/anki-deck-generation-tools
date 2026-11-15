@@ -1,4 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "anthropic>=0.105",
+#     "genanki>=0.13",
+# ]
+# ///
 """
 Build an Anki deck from 1100 Short & Useful Korean Phrases.
 
